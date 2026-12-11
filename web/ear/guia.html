@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JIANT EAR · Guía</title>
+<style>
+/* VOICE: a friend explaining the instrument, plain words, steps you can follow with the FM-1 in hand
+   IDEA: the receiver's manual, noir: black night, white text, white planes for emphasis; (beta91) the receiver's LED panel
+         over the title (../led.js), the parts of the guide as numbered bands, steps as white squares
+   LAYOUT: one column for a phone; a contents row of outlined tags, then the parts */
+*{box-sizing:border-box;min-width:0}
+body{overflow-x:hidden}
+.gb{position:relative;height:clamp(180px,26vw,300px);overflow:hidden}
+.gb canvas{display:block;width:100%;height:100%}
+main{max-width:760px;margin:0 auto;padding:10px 20px 40px;counter-reset:part}
+.top{display:flex;align-items:center;gap:12px;margin:22px 0 8px}
+.top a{font-size:14px}
+main h1{margin:0!important;font-size:clamp(40px,8vw,72px)!important;letter-spacing:-.02em!important;line-height:.95!important}
+.sub{margin:0 0 16px;font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 30px}
+nav a{border:1px solid #fff;text-decoration:none;padding:6px 10px;font:800 12px/1.2 "EAR Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+nav a:hover,nav a:focus-visible{background:#fff;color:#000!important}
+section{padding:8px 0 22px;margin:0;border-top:1px solid #fff;counter-increment:part}
+section>h2{font-size:clamp(22px,3.6vw,30px)!important;margin:22px 0 12px!important;letter-spacing:.01em!important;line-height:1.1!important}
+section>h2::before{content:counter(part,decimal-leading-zero)!important;width:auto!important;height:auto!important;background:#fff;color:#000;
+  font-size:13px;padding:5px 7px;margin-right:14px!important;vertical-align:.35em!important;letter-spacing:.08em}
+section.c{background:#fff;color:#000;padding:8px 22px 24px;margin:0 -22px;border-top:0}
+section.c a{color:#000}
+section.c a:hover{background:#000;color:#fff!important}
+section.c>h2::before{background:#000;color:#fff}
+section.p{border-top:3px solid #fff}
+h3{font:800 14px/1.25 "EAR Mono",monospace;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 6px}
+section.c h3{color:#000!important}
+p,li{font-size:15px;line-height:1.6}
+ul{padding-left:20px;margin:6px 0}li{margin:5px 0}
+ul>li::marker{content:"\25A0  ";font-size:.7em}
+ol{list-style:none;counter-reset:s;padding:0;margin:8px 0}
+ol>li{counter-increment:s;position:relative;padding-left:40px;margin:10px 0}
+ol>li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;background:#fff;color:#000;
+  display:grid;place-items:center;font:800 13px/1 "EAR Mono",monospace}
+section.c ol>li::before{background:#000;color:#fff}
+b.k{display:inline-block;padding:0 6px;border:1px solid #fff;font:800 12.5px/1.6 "EAR Mono",monospace;letter-spacing:.04em}
+section.c b.k{border-color:#000}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+td,th{text-align:left;padding:7px 6px;border-bottom:1px solid #fff;vertical-align:top}
+section.c td,section.c th{border-color:#000!important;color:#000!important}
+th{font:800 12px/1.2 "EAR Mono",monospace;text-transform:uppercase}
+.tip{border:1px solid #fff;padding:10px 14px;margin:12px 0 4px;font-size:14px}
+section.c .tip{border-color:#000}
+.small{font-size:12.5px;margin-top:28px}
+.lang{font-size:.85em}
+@media (max-width:640px){main{padding:6px 16px 36px}section.c{padding:8px 16px 22px;margin:0 -16px}td,th{padding:6px 4px}}
+</style>
+</head>
+<body>
+<div class="gb"><canvas data-led="hero" data-glitch=".03" role="img" aria-label="El panel del receptor en puntos: una cúpula que sube sobre un horizonte de puntos, anillos de señal que salen"></canvas></div>
+<main>
+  <p class="lang"><b>Español</b> · <a href="en.html">English</a></p>
+  <div class="top"><h1>Guía de EAR</h1></div>
+  <p class="sub">Qué trae el firmware, qué puede hacer y cómo se usa. <a href="../">← volver al inicio</a></p>
+  <p>En el aparato, MENU &gt; DISPLAY &gt; HELP elige el idioma de las ayudas: ES, EN u OFF.</p>
+
+  <nav>
+    <a href="#que">Qué es</a><a href="#panel">El panel</a><a href="#motores">Motores</a><a href="#samples">Samples</a>
+    <a href="#usb">Samplear por USB</a><a href="#wav">Subir WAV</a><a href="#chop">Loop a kit</a><a href="#guardar">Guardar</a><a href="#gen">GEN</a>
+    <a href="#seq">Secuenciador</a><a href="#numeros">Capacidades</a><a href="#beta">Estado</a>
+  </nav>
+
+  <section id="que">
+    <h2>Qué es JIANT EAR</h2>
+    <p>Es un firmware para el <b>M-VAVE FM-1</b> que lo convierte en una <b>caja de samples</b>. Seis pistas, cada una
+    con uno de cinco motores que tocan sonidos grabados. Los sonidos vienen de fábrica, se graban en el equipo o se suben desde la compu.</p>
+    <ul>
+      <li><b>16 slots</b> de sonido y <b>3 bancos de fábrica</b>: OBJETO, DURO y GOLPE.</li>
+      <li><b>Grabás en el equipo</b> lo que entra por USB o lo que está sonando (resample), al compás.</li>
+      <li><b>Subís WAV</b> desde el editor web, por el mismo cable.</li>
+      <li>Secuenciador de 64 pasos, songs, EUCLID, FUGUE, SCENE, todos los efectos y la matriz de modulación.</li>
+      <li><b>GEN</b>: un dado que te tira una parte para la pista elegida, que encaja con las otras.</li>
+    </ul>
+    <div class="tip">Los proyectos de JIANT FM abren igual: las secuencias, las canciones y los efectos quedan. Las pistas pasan a motores de EAR.</div>
+  </section>
+
+  <section id="panel" class="y">
+    <h2>El panel en 30 segundos</h2>
+    <ul>
+      <li><b class="k">ALGORITHM</b> elige la pista (T1 a T6).</li>
+      <li>Los botones abren las <b>salas</b>: HOME, EDIT, ENV, LFO, FX, SEQ, SCL, ARP, GLO, SAVE. Cada sala tiene su color.</li>
+      <li><b class="k">SELECT</b> pasa las páginas de la sala. Arriba hay un renglón de bloques: la pista, una pestaña por bloque (la abierta en crema, con su página, por ejemplo DELAY 1/3) y el tempo. Mientras girás una perilla, el renglón toma su color y dice qué hace.</li>
+      <li><b class="k">KNOB 1–4</b> mueven los cuatro bloques de abajo de la pantalla. Cada bloque muestra el nombre y el número grande, y una bolita sobre una línea marca dónde está la perilla.</li>
+      <li><b class="k">PRESETS</b> recorre los sonidos de la pista. La lista pasa por los cinco motores, así que con PRESETS también cambiás de motor.</li>
+      <li><b class="k">OCT+</b> y <b class="k">OCT−</b> confirman o cancelan cuando la pantalla lo pide.</li>
+      <li><b>Sin ideas?</b> En HOME, <b class="k">OCT+</b> tira un patrón euclideano distinto en cada pista: la batería con su densidad y su giro, y las melódicas como bajo, acordes, melodía y arpegio. Apretalo hasta que algo te guste; <b class="k">OCT−</b> deshace. Después se ajusta en SEQ › EUCLID. (Con una pista DRUM-S elegida, OCT toca las octavas del kit: OCT+ FILLS, OCT+ dos veces RATCH SETS, OCT− FLAM y KICK / TOM.)</li>
+    </ul>
+  </section>
+
+  <section id="pianoroll">
+    <h2>El piano roll (SEQ)</h2>
+    <p>En una pista melódica, las páginas de <b class="k">SEQ</b> muestran las notas como un piano roll:</p>
+    <ul>
+      <li>Cada fila es un semitono: las filas de las teclas blancas llevan una trama de puntos, las negras van vacías, y cada Do lleva su nombre a la izquierda.</li>
+      <li>Cada nota es una cápsula tan larga como dura: los pasos ligados (TIE), o si no el GATE de la pista. El acento es una pelota roja en su cabeza; las otras notas de un acorde van en otros colores.</li>
+      <li>Abajo hay un punto por paso, más grande en cada tiempo. La pelota roja con un número es el paso que editás (perilla STEP).</li>
+      <li>La banda rosa inclinada es el paso que está sonando.</li>
+      <li>Arriba dice el paso y su nota, por ejemplo «PASO 6 C2».</li>
+    </ul>
+  </section>
+
+  <section id="kit-sonidos">
+    <h2>Editar cada golpe del kit (DRUM-S)</h2>
+    <p>En una pista DRUM-S, <b class="k">EDIT</b> tiene dos páginas más después de KIT y MORPH: <b>SOUND</b> y <b>SOUND 2</b>.</p>
+    <ul>
+      <li>La perilla 1 (<b>SOUND</b>) elige el golpe: KICK, SNARE, CLAP, CHAT, OHAT, TOM, RIM o PERC. Con la música parada, tocar una tecla también lo elige.</li>
+      <li><b>SOUND</b>: TUNE (afinación del golpe), DECAY (más corto o más largo) y LEVEL (su volumen; al mínimo queda mudo).</li>
+      <li><b>SOUND 2</b>: PAN, TONE (más oscuro o más brillante) y SLOT (KIT es el suyo; 1–16 pone cualquier otro sample en ese golpe).</li>
+      <li>El dibujo muestra los ocho golpes. El elegido va grande, cada uno tan grande como su LEVEL, y un punto marca los editados.</li>
+      <li>Se guarda con el proyecto. Cargar otro preset de kit los vuelve a cero.</li>
+    </ul>
+  </section>
+
+  <section id="dibujos">
+    <h2>Los dibujos del sample</h2>
+    <ul>
+      <li><b>SAMPLER:</b> el dibujo cambia de color con cada nota. El sample es un resorte plano: callado queda juntito en el medio, y cuando suena se estira y crece. Un disco gigante detrás respira con el sonido. Los postes son START y el final, y cada voz es una pelota donde lee.</li>
+      <li><b>GRAIN:</b> una nube. El sample es una tira de barras abajo, con POS … REGION en color. Cada grano es un disco grande que sube desde donde lee.</li>
+      <li><b>DRUM-S:</b> cada golpe pinta la pantalla de su color y hace saltar su pelota.</li>
+      <li><b>Cada motor tiene su figura en todas sus páginas:</b> SAMPLER el resorte, GRAIN discos que giran, DRUM-S pelotas en fila y EXT franjas que respiran con la entrada. Las perillas de la página la mueven.</li>
+      <li><b>DELAY:</b> una pelotita rebota. Cada repetición es un golpe que llena la pantalla con un color nuevo; TIME las separa y FEEDBK baja los rebotes.</li>
+    </ul>
+  </section>
+
+  <section id="grabar">
+    <h2>Grabar, recortar y la memoria</h2>
+    <ul>
+      <li><b>REC (EDIT 4):</b> arriba dice de dónde graba (USB, MAIN, T1…) y a qué slot. Amarillo: espera el compás. Rojo: graba, y la onda crece. Al terminar se ve la onda del slot.</li>
+      <li><b>La tira de 16 cuadros de abajo</b> dice dónde vive cada sample. Rojo: en RAM, sin guardar (se pierde al apagar). Verde: guardado en la flash. Amarillo: editado sin guardar. Gris: de fábrica. A la derecha se ve cuánta RAM queda, en segundos. Si dice LLENA, hacé SAVE o RESET de un slot.</li>
+      <li><b>TRIM:</b> START y END marcan lo que queda. Con DO en CUT, <b class="k">OCT+</b> recorta. Con DO en SAVE, <b class="k">OCT+</b> lo guarda en la flash (con la música parada). Recortar un sample de la RAM libera lugar para grabar más.</li>
+      <li><b>PUNCH</b> (solo en kits): PUNCH sube el ataque y el cuerpo, SNAP el click, BOOM los graves y DRIVE satura. En 0 queda el kit como estaba.</li>
+      <li><b>Acordes:</b> si tocás 3 o más notas a la vez en una pista melódica, arriba de la pantalla aparece el nombre del acorde, con su fundamental y extensiones (CMAJ7, DMIN7, G7-9, C/E). Menor se escribe MIN y bemol con guion.</li>
+      <li><b>MORPH</b> (SAMPLER, GRAIN y EXT): debajo de la pista suena otro slot (<b>TO</b>), que arranca con cada nota y a su altura. <b>MORPH</b> dice cuánto. <b>BLEND</b>: XFADE pasa de uno al otro, LAYER los suma, RING los multiplica y FOLLOW le da al otro la dinámica de la pista. <b>MOVE</b> lo mueve solo, de lento a rápido.</li>
+      <li><b>RESAMPLE:</b> graba una pista (T1 a T6), MAIN o la entrada en un slot (<b>TO</b>; THIS es el de la pista). Poné DO en GO y apretá <b class="k">OCT+</b>: si está sonando, arranca en el próximo compás. Probá grabar MAIN en un slot libre y usarlo en MORPH.</li>
+      <li><b>Ninguna perilla queda muerta:</b> si un modo no usa una perilla, le da otra tarea y su nombre cambia. En SAMPLER, fuera de SLICE, SLICES pasa a ser <b>CYCLE</b> (cada nota toca la parte siguiente). Fuera de LOOP, XFADE pasa a ser <b>FADE</b> (apaga el final del sample). En GRAIN OSC, DENSITY pasa a ser <b>SKIP</b> (saltea periodos). En GRAIN, FEEDBACK sobre un slot repite los granos como un eco. En EXT, GAIN y WIDTH también cambian las voces.</li>
+    </ul>
+  </section>
+
+  <section id="dado">
+    <h2>El dado de sonidos</h2>
+    <p><b class="k">EDIT</b> sostenido + <b class="k">SELECT</b> inventa un sonido nuevo para la pista según su rol (bajo, colchón o lead):</p>
+    <ul>
+      <li>Cambia el sample, el modo, la región, el tono, la envolvente y los efectos. En un kit cambia también cada golpe.</li>
+      <li>La afinación se mueve solo por octavas, así sigue en la tonalidad.</li>
+      <li><b class="k">OCT+</b> lo deja, <b class="k">OCT−</b> vuelve al de antes y <b class="k">SELECT</b> tira otra vez.</li>
+    </ul>
+    <p>En <b class="k">HOME</b>, <b class="k">OCT+</b> tira ideas nuevas en todas las pistas: patrones y sonidos. <b class="k">OCT−</b> deshace. En una pista DRUM-S, OCT son las octavas del kit: FILLS y RATCH SETS arriba, FLAM y KICK / TOM abajo.</p>
+  </section>
+
+  <section id="motores">
+    <h2>Los cinco motores</h2>
+    <p>Cada motor tiene páginas EDIT. Todos tienen una página <b>REC</b> (SRC, BARS, RATE, DO): en EDIT, girá <b class="k">SELECT</b> hasta verla.</p>
+    <table>
+      <tr><th>Motor</th><th>Qué hace</th><th>Páginas</th></tr>
+      <tr><td><b>DRUM-S</b></td><td>Batería de samples: un kit de 8 sonidos en la grilla de batería y en las teclas (arriba de la pantalla aparece el sonido de la tecla que apretás). Teclas blancas desde la primera (F): KICK, SNARE, CLAP, HAT, HAT ABIERTO, TOM, RIM, PERC, y otra vez desde el G del medio; las negras, los mismos 8 en orden.</td>
+        <td>KIT (A = slots 1–8, B = 9–16, TUNE, LENGTH, TONE) · MORPH (MORPH, BLEND, TO, FEEDBK) · KIT 2 (CHOKE, TARGET) · REC · SHAPE · TEXTURE</td></tr>
+      <tr><td><b>SAMPLER</b></td><td>Un sample en las teclas, afinado o en rebanadas. El C4 toca la octava donde vive el sample: un bajo suena grave, un lead agudo, sin mover OCT.</td>
+        <td>SAMPLE (SLOT, START, LENGTH, MODE: ONE, GATE, LOOP, PING, REV, SLICE; la envolvente ENV actúa en todos: en ONE, REV y SLICE, REL al máximo deja sonar el sample entero) · WARP · KEYS · REC · SHAPE (XFADE, STRETCH, SHIFT, CONTRAST)</td></tr>
+      <tr><td><b>GRAIN</b></td><td>Granular estéreo: nubes, texturas, congelar un sonido.</td>
+        <td>CLOUD (SLOT, LIVE o MST, POS, SIZE, DENSITY) · TUNE (la parte ±3 octavas, para bajos; FORMANT, GLIDE, DETUNE) · SPRAY · TRAVEL · REC · OSC FB (PLAY, FORMANT, FEEDBACK, SHIMMER)</td></tr>
+      <tr><td><b>EXT</b></td><td>Procesa en vivo lo que entra por USB: lo afina a las teclas, lo congela, lo ensucia.</td>
+        <td>INPUT (THRU, GAIN, FREEZE, WIDTH) · PROCESS · VOICES · REC</td></tr>
+      <tr><td><b>RADIO</b></td><td>El receptor: cien estaciones en un dial (87.50–107.48 MHz), cada una toca canciones hechas con los samples de los slots, nunca dos veces la misma; entre estación y estación, estática. <b>CAPTURE</b> (EDIT 4): LOOP congela el tema que suena en 1, 2, 4 u 8 compases, START es su primer compás, SONG su número (se guarda con el proyecto: unos bytes, sin audio). OCT+ lo graba como audio en TARGET con la calidad RATE, el largo del loop desde su primer compás (un slot entra unos 3 s a 22K, 6 s a 11K); OCT− corta TARGET en un kit.</td>
+        <td>AIR (DIAL, EXTREME, GAIN, KEYS: GATE, AIR, SEEK) · PROCESS (FEEDBK, TONE, DESTROY, PARTS) · STATION (PITCH, SCAN, RANDOM, TARGET)</td></tr>
+    </table>
+    <p>Pistas al encender: DRUM-S, SAMPLER (bajo), SAMPLER, GRAIN, SAMPLER y EXT.</p>
+    <p><b>SHAPE en SAMPLER.</b> <b>STRETCH</b> estira o acorta el sample sin cambiar la altura (×4 en cualquier sentido). <b>SHIFT</b> cambia la altura ±24 semitonos sin cambiar la duración. <b>CONTRAST</b> hacia arriba baja las partes suaves (más seco y cortado) y hacia abajo las sube (la cola sostenida). Los primeros 10 ms suenan siempre como se grabaron, para no perder el ataque. No actúan en REV ni en PING. Presets: <b>SLOWPAD</b> y <b>OCTKEYS</b>.</p>
+    <p><b>MORPH en DRUM-S.</b> Cada golpe va del sonido <b>A</b> (el de su kit) al <b>B</b>, tanto como diga <b>MORPH</b>. <b>TO</b> elige el B: <b>KIT</b> es el mismo sonido en el otro kit (bombo con bombo); <b>1–16</b> es ese slot para todos los sonidos del kit. La pantalla muestra A arriba y B abajo, con su nombre, y la barra del medio dice cuánto de cada uno suena. <b>BLEND</b> dice cómo se mezclan (XFADE, LAYER, RING, VEL, SPEC, SCALE, HIT). Para un B que no es batería (KEYS, BASS, PAD…): <b>SCALE</b> lo toca en la escala de la canción y cada sonido del kit arma su propia melodía según el paso en que cae (se repite en cada vuelta); <b>HIT</b> lo convierte en el golpe de su carril: el bombo y el tom, el cuerpo de B barrido hacia abajo y oscuro; caja, clap y rim, su medio con ruido; los hats, su parte aguda con ruido; cada uno con su caída corta.</p>
+    <div class="tip"><b>Resample + MORPH:</b> en la página REC de cualquier pista, poné SRC en MAIN (o T1–T6), elegí el slot en TARGET y grabá. Después, en DRUM-S, poné TO en ese slot y subí MORPH: el kit se va transformando en lo que grabaste.</div>
+    <p><b>Sidechain (DUCK) y PUNCH:</b> están en <b class="k">FX</b> › MASTER. Cada golpe del <b>KICK</b> de una pista DRUM-S baja las otras pistas (las DRUM-S no). <b>DUCK</b> dice cuánto (100 = −30 dB) y <b>D.REL</b> cuánto tarda en volver (40 a 600 ms). <b>PUNCH</b> engorda los golpes de DRUM-S: más cuerpo, sin pisar el pico ni la cola. El KICK es el primer sonido del kit (slot 1 en el kit A, 9 en el B): cualquier sample que pongas ahí dispara el sidechain.</p>
+    <p><b>FEEDBK</b> (SAMPLER, DRUM-S y EXT) es feedback FM, como el de un operador de FM: la salida modula la lectura del propio sonido. Poco le suma armónicos; la mitad lo lleva a una sierra; arriba, a ruido. Su intensidad sigue la nota que tocás.</p>
+    <p><b>GRAIN sobre la mezcla (MST).</b> Con SLOT en <b>MST</b>, GRAIN granula lo que suenan las otras pistas: es un delay granular. Con <b>LIVE</b> hace lo mismo, pero si entra audio por USB toma la entrada. Su propio sonido no vuelve a entrar, salvo por <b>FEEDBACK</b> (página OSC FB): cada eco queda a ese porcentaje del anterior, cualquiera sea el material, y al 100% los ecos se sostienen. <b>SHIMMER</b> sube algunos granos una octava; con FEEDBACK, cada vuelta sube otra, como una reverb shimmer. Para probarlo, cargá los presets <b>ECHOES</b> y <b>HALO</b>.</p>
+  </section>
+
+  <section id="samples" class="p">
+    <h2>Los samples: slots y bancos</h2>
+    <ul>
+      <li>Hay <b>16 slots</b>. Del 1 al 8 es el kit (KICK, SNARE, CLAP, CHAT, OHAT, TOM, RIM, PERC). Del 9 al 16 están los
+      sonidos para tocar: VOZ1, PAD, VOZ2, DRONE, VOZ3, VOZ4, LOOP, BEAT (voces, un pad, un drone y dos beats, iguales en los tres bancos).</li>
+      <li>Hay <b>3 bancos de fábrica</b> y se elige uno en <b>SAVE › TOOLS › BANK</b>. El banco elegido se guarda con el proyecto.
+        <ul>
+          <li><b>OBJETO</b> (el de siempre al prender): en los slots 1 a 8, una caja de ritmos analógica clásica, sintetizada (bombo con caída de tono, caja, clap, hats cerrado y abierto, tom, rim y cowbell); en el 9 al 16, piano, una sección de cuerdas, un synth lead, un bajo de synth, una campana, un pad, un loop de batería y un wobble, sacados de los stems de la librería libre <a href="https://drive.google.com/drive/folders/12T5M8vR0Oa6RjI6TuzUAjPpdHDKAT16o">«Stems, Loops, and Samples»</a> de <b>Guido1291</b> (compartida en Reddit, r/WeAreTheMusicMakers, para usar libremente).</li>
+          <li><b>DURO</b>: gabber, breakcore, drones, sintes.</li>
+          <li><b>GOLPE</b>: la batería real recortada de los stems de batería de Guido1291 (bombo, caja, clap, hats, tom, clave y shaker). Los slots 9 a 16 son los de OBJETO y DURO.</li>
+        </ul></li>
+      <li>Lo que grabás o subís <b>reemplaza el slot</b> encima del banco de fábrica. Con RESET vuelve el de fábrica.</li>
+      <li>Cada slot guarda su sonido en <b>8 bit µ-law</b> (más limpio) o en <b>4 bit ADPCM</b> (el doble de tiempo en el mismo lugar).
+      La frecuencia puede ser 44.1, 22.05 u 11.025 kHz. A menos kHz entra más tiempo y suena más lo-fi.</li>
+    </ul>
+  </section>
+
+  <section id="usb" class="c">
+    <h2>Samplear directo por USB</h2>
+    <p><b>Sí, se puede.</b> El FM-1 aparece en la compu o el celu como placa de sonido USB (entrada y salida). Lo que la compu
+    le manda, el FM-1 lo puede grabar a un slot.</p>
+    <ol>
+      <li>Conectá el FM-1 por USB. En la compu o el celu elegí el <b>FM-1 como salida de audio</b> y poné a sonar lo que quieras samplear.</li>
+      <li>Para oírlo antes de grabar, usá una pista con <b>EXT</b> en THRU.</li>
+      <li>Con <b class="k">ALGORITHM</b> elegí la pista que va a recibir el sonido. Abrí <b class="k">EDIT</b> y girá <b class="k">SELECT</b> hasta la página <b>REC</b>, la que tiene SRC, BARS, RATE y DO.</li>
+      <li>Elegí <b>a qué slot</b> va:
+        <ul><li>SAMPLER y GRAIN graban en su <b>SLOT</b> (EDIT 1).</li><li>DRUM-S y EXT graban en su <b>TARGET</b> (EDIT 3).</li></ul></li>
+      <li>En REC:
+        <ul>
+          <li><b>KNOB 1 SRC</b>: IN (lo que entra por USB), MAIN (lo que suena en el FM-1), IN+MAIN, <b>T1–T6</b> (una sola pista, con su LEVEL y su PAN, sin los efectos de envío) o <b>THIS</b> (la pista que graba: en EXT, la entrada ya procesada).</li>
+          <li><b>KNOB 2 BARS</b>: de 1 BEAT a 8 BAR.</li>
+          <li><b>KNOB 3 RATE</b>: 44K, 22K u 11K, en 8B o 4B.</li>
+        </ul></li>
+      <li><b>KNOB 4 DO → REC</b> y apretá <b class="k">OCT+</b>. La perilla sólo elige, OCT+ lo hace. Si el secuenciador anda, arranca en el próximo compás ("REC AT NEXT BAR"). Si está parado, arranca ya.
+      Al terminar dice <b>REC DONE</b> y el slot ya suena con lo grabado.</li>
+      <li>¿Te gustó? Pará el secuenciador, poné <b>DO → SAVE</b> y apretá OCT+ para que quede al apagar (ver <a href="#chop">Loop a kit</a><a href="#guardar">Guardar</a>).</li>
+    </ol>
+    <div class="tip">Si dice <b>CUT SHORT: TRY 4B OR 11K</b>, lo pedido no entra en la memoria de grabación y se cortó: probá 4B o menos kHz.
+    Si dice <b>NO ROOM: SAVE OR RESET</b>, la memoria está llena: guardá o liberá un slot.</div>
+    <div class="tip"><b>Resample:</b> con SRC MAIN grabás lo que está sonando (efectos incluidos) y lo volvés a tocar en otra pista. Con T1–T6 sacás una sola pista de la mezcla. Con THIS en EXT, grabás lo que EXT le hizo a la entrada: tocás un slot, lo procesás y lo volvés a grabar encima, como un loop de degradación.</div>
+  </section>
+
+  <section id="wav" class="y">
+    <h2>Subir un WAV desde el editor</h2>
+    <ol>
+      <li>Abrí el <a href="../webapp/editor/">Editor</a> en Chrome (compu o Android), conectá el FM-1 por USB y aceptá el permiso de MIDI.</li>
+      <li>Entrá a la pestaña <b>SAMPLES</b>. Muestra los 16 slots y si cada uno es de fábrica, está en RAM o ya está guardado.</li>
+      <li>Tocá un slot y elegí o arrastrá un archivo: WAV, AIFF, MP3 o lo que tu navegador abra.</li>
+      <li>Elegí la frecuencia (44.1 / 22.05 / 11.025 kHz) y el formato (8 bit o 4 bit). El editor lo pasa a mono, corta el
+      silencio del principio, lo normaliza y te muestra la forma de onda. Con <b>▶</b> lo escuchás tal como va a sonar en el FM-1.</li>
+      <li><b>Enviar al slot</b>: lo manda y el slot ya lo toca. La pantalla del FM-1 dice SAMPLE IN.</li>
+      <li><b>Guardar en el equipo</b>: lo pasa a la flash para que quede al apagar. El secuenciador se para un momento.</li>
+    </ol>
+    <div class="tip">Si el sonido es más largo que lo que entra, el editor lo corta con un fundido y te avisa. Para llenar varios
+    slots: subí, guardá, subí más, guardá.</div>
+  </section>
+
+  <section id="chop" class="p">
+    <h2>Un loop hecho kit (CHOP)</h2>
+    <p>Grabás o subís un break y EAR lo corta en sus golpes: cada golpe queda en un slot, listo para tocarlo en otro orden.</p>
+    <ol>
+      <li>Poné el loop en un slot: grabalo, subilo o usá el LOOP de fábrica (slot 15).</li>
+      <li>En una pista de <b>DRUM-S</b>, EDIT: <b>TARGET</b> (página KIT 2) en ese slot. En SAMPLER o GRAIN, su <b>SLOT</b>.</li>
+      <li>En la página REC: <b>DO → CHOP</b> y <b class="k">OCT+</b>.</li>
+      <li>EAR encuentra hasta 8 golpes y los pone en el <b>otro kit</b>: si el loop está en 9–16, van a 1–8; si está en 1–8, a 9–16.
+      Una pista DRUM-S pasa sola a ese KIT.</li>
+      <li>Tocá las teclas o armá un patrón en SEQ: cada carril es un golpe del break.</li>
+    </ol>
+    <div class="tip">Si el loop no tiene golpes marcados (una pared de ruido, un pad), lo corta en <b>8 partes iguales</b>, como la grilla de un sampler.
+    Los cortes van a la RAM como una grabación: <b>SAVE</b> los guarda.</div>
+  </section>
+
+  <section id="guardar">
+    <h2>Guardar y volver a fábrica</h2>
+    <ul>
+      <li>Lo grabado o subido vive primero en la <b>RAM</b> (50 KB). Suena enseguida, pero <b>se pierde al apagar</b>.</li>
+      <li><b>DO → SAVE</b> + OCT+ (en REC) o <b>Guardar en el equipo</b> (en el editor) lo pasa a la <b>flash</b> (188 KB). Hay que tener el
+      secuenciador parado, porque escribir la flash silencia el audio un instante. Después la RAM queda libre para grabar más.</li>
+      <li><b>DO → RESET</b> + OCT+ devuelve el slot a su sonido de fábrica. Si ya estaba guardado, hacé SAVE después para que el cambio quede.</li>
+      <li>Un corte de luz mientras guarda deja el banco vacío, nunca roto. Se vuelve a los sonidos de fábrica.</li>
+    </ul>
+  </section>
+
+  <section id="gen" class="p">
+    <h2>GEN: el dado</h2>
+    <p>En <b>SEQ</b>, la pestaña <b>GEN</b> tira dos compases solo en la pista elegida (ALGORITHM elige la pista): batería, bajo (sobre el bombo), acordes o melodía, según su lugar entre las pistas,
+    en la escala de cada pista.</p>
+    <ul>
+      <li><b>KNOB 1 STYLE</b>: BOOM, HOUSE, TECHNO, BREAK, DUB, AFRO. <b>KNOB 2 DENS</b>: cuánto suena. <b>KNOB 3 SWING</b>. <b>KNOB 4 SEED</b>.</li>
+      <li>Mover una perilla vuelve a tirar con lo nuevo. La misma semilla da la misma tirada.</li>
+      <li><b class="k">OCT+</b>: otra tirada. <b class="k">OCT−</b>: vuelve a lo que había antes de tirar.</li>
+    </ul>
+  </section>
+
+  <section id="stut" class="p">
+    <h2>Secuenciador de stutters (FX › STUT)</h2>
+    <p>Pone el <b>SLICER</b> en <b>MODE SEQ</b>. Graba la mezcla real y repite cada paso al ritmo, como un Gross Beat.</p>
+    <ul>
+      <li><b>STEPS</b>: <b>STEP</b> elige el paso y <b>RPT</b> cuántas veces se repite (OFF, 2, 3, 4, 6, 8, 12 o 16). <b>MOD 1–4</b> apilan hasta cuatro modificadores: HALF, STOP, REV, SCR, SPD, CHOP, GATE, DEC, LPF, PAN y CRU.</li>
+      <li><b>LOAD</b> + <b>OCT+</b> carga uno de 8 patrones: ROLL, HALF, STOP, REV, SCRATCH, GATE, GATE RPT o STACK. <b>LEN</b> dice cuántos pasos suenan y <b>MIX</b> cuánto efecto va sobre la mezcla.</li>
+      <li><b>TRACKS</b>: T1 a T6 y FX deciden qué pistas entran. Por ejemplo, dejá el bombo afuera y todo lo demás tartamudea encima.</li>
+    </ul>
+  </section>
+
+  <section id="seq" class="y">
+    <h2>Secuenciador, songs y efectos</h2>
+    <ul>
+      <li><b>SEQ</b>: STEP (hasta 64 pasos), EUCLID, FUGUE, AUTO y GEN. Con PRESETS movés el cursor por los pasos.</li>
+      <li><b>SAVE</b>: 8 proyectos con 4 partes (A–D) cada uno, ARRANGE para encadenarlas, y songs.</li>
+      <li><b>FX</b>: SENDS, DIST, DELAY, SPACE (la reverb), STUT (stutters) y MASTER. <b>MENU › DISPLAY › FLASH</b>: el fondo cambia de color como mucho 3 veces por segundo; SOFT (de fábrica) lo hace de a poco, ON de golpe y OFF lo deja quieto. <b>LFO</b>, <b>ENV</b> y la matriz de modulación, como en JIANT FM.</li>
+      <li><b>MIDI</b> por USB, TRS y Bluetooth. <b>USB audio</b> de entrada y salida.</li>
+    </ul>
+  </section>
+
+  <section id="numeros" class="c">
+    <h2>Capacidades (números)</h2>
+    <table>
+      <tr><th>Qué</th><th>Cuánto</th></tr>
+      <tr><td>Slots</td><td>16 (y 3 bancos de fábrica)</td></tr>
+      <tr><td>Grabación en RAM, por vez</td><td>50 KB: 1.2 s a 44 kHz en 8 bit, 2.3 s a 22 kHz, 4.6 s a 11 kHz. En 4 bit, el doble.</td></tr>
+      <tr><td>Banco guardado (flash)</td><td>188 KB: unos 8.7 s a 22 kHz en 8 bit o 14 s en 4 bit, repartidos entre los slots.</td></tr>
+      <tr><td>Grabación máxima por toma</td><td>8 compases (si entra en la RAM)</td></tr>
+      <tr><td>Fuentes de REC</td><td>Entrada USB, la salida del FM-1 (resample) o las dos</td></tr>
+      <tr><td>Pistas / pasos</td><td>6 pistas, hasta 64 pasos</td></tr>
+      <tr><td>GRAIN</td><td>4 voces de 6 granos, de un slot o del sonido en vivo: LIVE (la entrada) o MST (la mezcla), el último medio segundo</td></tr>
+      <tr><td>Ritmo de subida desde el editor</td><td>unos pocos KB por segundo: un sonido de 1 s tarda segundos</td></tr>
+    </table>
+  </section>
+
+  <section id="beta">
+    <h2>Estado de la beta</h2>
+    <ul>
+      <li>Todo está probado en el <b>emulador</b> (el mismo código del firmware) y con los tests automáticos. En un FM-1 real
+      todavía falta probar a fondo la <b>grabación por USB</b>, la <b>subida de WAV</b> y el <b>guardado en flash</b>.</li>
+      <li>El emulador no tiene entrada de audio: ahí REC sólo puede grabar MAIN.</li>
+      <li>Los sonidos de los bancos se eligieron por análisis. Si alguno no te gusta, se cambia.</li>
+      <li>Antes de instalar, hacé un backup de los proyectos que quieras guardar.</li>
+    </ul>
+    <p>Esta guía se va actualizando con cada beta.</p>
+  </section>
+
+  <p class="small">GPL-3.0 · Juan Jiant · basado en Felucca (Leo Kuroshita, Hügelton Instruments) · banco OBJETO: samples de la librería libre <a href="https://drive.google.com/drive/folders/12T5M8vR0Oa6RjI6TuzUAjPpdHDKAT16o">«Stems, Loops, and Samples»</a> de <b>Guido1291</b> (compartida en Reddit, r/WeAreTheMusicMakers, para usar libremente).</p>
+</main>
+<script src="../led.js"></script>
+<script>LED.start();</script>
+</body>
+</html>
